@@ -1,0 +1,8 @@
+'FourierProjections.asymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierProjections.telescopeCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierProjections.tiltBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierProjections.tiltEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierProjections.sqrtMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierProjections.ThreeSite.wordRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierProjections.ThreeSite.matrixRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierProjections.familyRatio' depends on axioms: [propext, Classical.choice, Quot.sound]

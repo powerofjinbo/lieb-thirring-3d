@@ -1,0 +1,2 @@
+Complex tests: 2565 comparisons, maximum scaled error 2.012e-13
+Asymmetric angular inequality and three-site remainders passed.

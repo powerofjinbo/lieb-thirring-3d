@@ -1,0 +1,4 @@
+Lens: 41/40, n=128, 1898 cells, verified doubled area 1/2.
+Lens: 65/64, n=200, 4737 cells, verified doubled area 1/2.
+Lens: 101/100, n=320, 11431 cells, verified doubled area 1/2.
+PASS: exact direct increments in 24 profiles, 3030 layers, 15413983 cell-layer combinations.

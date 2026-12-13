@@ -1,0 +1,988 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,headheight=22pt,headsep=11pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,microtype}
+\usepackage{enumitem,xcolor,fancyhdr,titlesec,needspace}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdfauthor={Jinbo Zhang},pdftitle={Upper bounds for the three-dimensional Lieb-Thirring ratio from Fourier projections}]{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{182F48}
+\definecolor{teal}{HTML}{026461}
+\definecolor{rulegray}{HTML}{ABC0C1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}JINBO ZHANG\quad/\quad MATHEMATICAL PHYSICS}
+\fancyhead[R]{\sffamily\small\color{ink}PC-579}
+\fancyfoot[L]{\small\sffamily\color{ink}Fourier projections and the Lieb--Thirring ratio}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{teal}}{\thesubsection}{.6em}{}
+\titlespacing{\section}{0pt}{12pt plus 2pt}{5pt}
+\titlespacing{\subsection}{0pt}{9pt plus 2pt}{4pt}
+\setlist{nosep,topsep=4pt,partopsep=1pt}
+\setlength{\parskip}{3pt plus .6pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[1]
+\widowpenalty=7000 \clubpenalty=7000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathcal T}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\K}{K_{\rm cl}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\dd}{\,d}
+\newcommand{\ww}{\mathfrak w}
+\newcommand{\fhat}{\widehat}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\be}{\begin{equation}}
+\newcommand{\ee}{\end{equation}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\ran}{ran}
+\newcommand{\rt}{\re\Tr}
+\newcommand{\rtr}{\re\tr}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\RX}{1.13510772}
+\newcommand{\result}{1.123895}
+\newcommand{\piv}{0.177069436}
+\newcommand{\bands}{19}
+\newcommand{\gramsize}{608}
+\newcommand{\degfield}{19}
+\newcommand{\degpol}{38}
+\newcommand{\angles}{24}
+\newcommand{\pans}{2431}
+\newcommand{\errbd}{1.62\cdot10^{-10}}
+\newcommand{\rN}{r_{\rm N}}
+\newcommand{\rS}{r_{\rm S}}
+\newcommand{\rX}{R_{\rm X}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{20.5}{25}\selectfont
+Upper bounds for the three-dimensional\\
+Lieb--Thirring ratio from Fourier projections\par}
+\vspace{5pt}
+\noindent\textbf{\large Jinbo Zhang}\quad University of California, Irvine\hfill
+{\small\sffamily 13 December 2026}
+\par\smallskip
+\noindent\textbf{Abstract.}
+We obtain the upper bound $\result$ on the ratio of the optimal Lieb--Thirring constant to its semiclassical value for the sum of negative eigenvalue magnitudes in three dimensions. An exchange estimate couples Fourier compressions at four sites on a line. Gram inequalities for products of reflections permit cancellations between different frequency intervals. A second estimate uses the deficit in a cubic compression inequality twice, with opposite signs. Rational identities and interval bounds certify all numerical inequalities uniformly in the number of orbitals. The conjectured sharp ratio $1$ remains open.
+\section{Result and outline}
+Let $H=-\Delta+V$ on $L^2(\R^3)$ be defined through its quadratic form, with real $V\in L^{5/2}(\R^3)$. Use $s_-=\max(-s,0)$ and let $R_{1,3}$ denote the optimal dimensionless multiplier in the following bound.
+\begin{theorem}\label{thm:main}
+With eigenvalues counted with multiplicities,
+\[
+ \Tr H_- = \sum_{E_j<0}|E_j|
+ \ \le\ \frac{\result}{15\pi^2}\int_{\R^3} V_-^{5/2}.
+\]
+\end{theorem}
+The semiclassical lower bound $R_{1,3}\ge 1$ and the sharp constant question are discussed in \cite{Frank,Schimmer,AIM}. Read and Schulz \cite[Proposition 4, Theorem 2]{RS} prove a sharp one-dimensional matrix estimate and the bound $2/\sqrt 3$ in dimension three. We build on the exchange and weighted moment approach of Uyar \cite{Uyar,Report}, who reports $R_{1,3}<1.129971171275825$. His December 12 preprint and detailed report provide the baseline. We reproduce the steps needed from that method, with specific references. The estimate here is independent of the numerical certificates in \cite{Uyar,Report}.
+
+For a nonempty orthonormal family $u_1,\ldots,u_n\in C_c^\infty(\R^3;\C)$, set
+\begin{align*}
+ \rho&=\sum_i |u_i|^2,\qquad
+ I=\int\rho^{5/3},\qquad
+ \K=\tfrac35(6\pi^2)^{2/3},\\
+ T_j&=\sum_i\int|\partial_j u_i|^2,\quad
+ W_j=\int|\partial_j\sqrt{\rho}|^2,\quad
+ T=\sum_j T_j,\quad W=\sum_j W_j,\quad u=W/T .
+\end{align*}
+The bound $0\le u\le1$ follows by differentiating a vector norm. We estimate the family ratio $\mathcal R=(\K I/T)^{3/2}$. The first comparison decreases with $u$. It uses
+\begin{equation}\label{eq:newX}
+ \frac{T}{3}\ \ge\ \frac{\D}{2\rX},
+ \qquad \rX=\RX,\qquad
+ \D=\int_{\R^3}\|\widehat Q(k)\|_{\HS}^2\,\frac{dk}{4\pi |k|},
+ \qquad Q_{ij}=\overline{u_i}u_j .
+\end{equation}
+The second comparison increases with $u$. Here a family of low-momentum states is added to the original orbitals. We keep a fraction of the gap between the trace of a compressed cube and the trace of a cube of a compression. A separate distribution of the original orbitals over scales bounds the cost of this gap. We optimize the coordinate dilations for these estimates separately.
+
+The finite part of the proof is constructive. Each certificate can be read as a list of integer coefficients for a specific algebraic inequality. Section~\ref{sec:checks} explains the verification. Neither a conic optimizer nor a floating-point approximation of a minimum is required to check the result. We use the convention $\widehat f(k)=\int e^{-ik\cdot x}f(x)\,dx$.
+
+
+\section{Directional Fourier squares}\label{sec:line}
+Write $U=(\bar u_i)_i$ and $Q=UU^*$, so $\int Q=1_n$. For $e\in\sph$ take $z=e\cdot x$ as line variable. Integrate out the other two coordinates in $Q$ to obtain $Q_e(z)$. Write $T_e$ for the directional kinetic energy and $F_t=\widehat Q(te)=\widehat{Q_e}(t)$. The dependence on $e$ will usually be suppressed. Let $r_i(t)$ be the singular values of $F_t$ in decreasing order. They belong to $[0,1]$ because
+\[
+ V_a:\C^n\longrightarrow L^2(\R^3),\quad
+ (V_a v)(x)=e^{-ia\cdot x}U(x)^*v,\quad
+ V_a^*V_b=\widehat Q(b-a)
+\]
+defines isometries for all $a,b\in\R^3$. In expressions on a line a scalar subscript on $V$ stands for that scalar times $e$. A bar on a directional integral denotes the spherical probability average. Put
+\[
+ B_e=\int_0^\infty t\sum_i r_i(t)^2\dd t,\quad
+ H_e=\int_{s,t>0}\rtr F_{s+t}^*F_sF_t\dd s\dd t .
+\]
+Then $\overline T=T/3$ and $\overline B=\D$.
+
+\subsection{Two tests on a line}
+The first test is
+\begin{equation}\label{eq:RS}
+ T_e\ \ge\ \frac{\pi^2}{4}\int_{\R}\tr Q_e^3=\frac38 H_e .
+\end{equation}
+Indeed, apply \cite[Proposition 4]{RS} with fiber $L^2(e^\perp)$, since the nonzero spectrum of the transverse density operator equals that of its Gram matrix. Fourier inversion gives six sign regions for three frequencies summing to zero. Cyclic permutations and conjugation, with an exchange of integration variables, give the same real part in each. The Fourier divisor is $(2\pi)^2$.
+
+For an odd polynomial $h$, write $h[F]$ for its application to the singular values, keeping the two unitary factors in the singular value decomposition. Equivalently, for $h(t)=t f(t^2)$ this is $Ff(F^*F)$. With $G_t=h[F_t]$, use the Hermitian multiplier
+\[
+ M_h(z)=\frac{1}{2i}\int_0^\infty(e^{itz}G_t-e^{-itz}G_t^*)\dd t .
+\]
+Completing the square with $\partial_e U+M_hU$ gives, as in \cite[Section 2.1]{Report},
+\begin{align}
+ T_e&\ge\int_0^\infty t\sum_i r_i(t) h(r_i(t))\dd t-\mathcal C_e(h),\label{eq:test}\\
+ \mathcal C_e(h)&=\int\tr M_h^2 Q_e \nonumber\\
+ &=\frac12\int_{s,t>0}\rtr\big(G_{s+t}^*G_s F_t+
+ G_{s+t}^* F_sG_t-F_{s+t}^*G_s G_t\big)\dd s\dd t .\label{eq:cost}
+\end{align}
+For the first term integrate the cross term by parts and use $\int\tr M_h'Q_e$. The equal-sign exponentials in $M_h^2$ give the last product in \eqref{eq:cost}. The opposite signs give the other two products by separating the two orders of the frequencies. Rapid decay of $\widehat Q$ justifies these integrations.
+
+\subsection{The direction of the derivative}
+On the real Hilbert space of square-integrable arrays depending on $(e,x)$, let $\Pi_1$ project the direction variable onto the span of the three coordinates of $e$. Use the real part of the complex inner product. Let $Z_e(x)=M_{\mathrm{id}}(e\cdot x)U(x)$, where $\mathrm{id}(r)=r$. Since $\partial_e U$ already belongs to that span, projection preserves its pairing with $Z$. The third test, for any real $\tau$, is
+\begin{equation}\label{eq:project}
+ \overline T\ \ge\ \tau\D-\tau^2\|\Pi_1 Z\|^2 .
+\end{equation}
+We will certify a continuous, nonnegative piecewise quadratic function $D_{\rm ang}$ on $[0,1]$ such that
+\begin{equation}\label{eq:angularcost}
+ 2\|\Pi_1 Z\|^2\ \le\
+ \overline{\int_0^\infty t\sum_i D_{\rm ang}(r_i(t))\dd t}.
+\end{equation}
+Sections~\ref{sec:spherical}--\ref{sec:lens} give the derivation.
+
+\subsection{Combining the three tests}\label{sec:combtests}
+Denote by $T_j^{\rm ch}(\cos s)=\cos(js)$ the Chebyshev polynomials, and write $h_i=T_{2i+1}^{\rm ch}$ for $0\le i\le m$. The data include two real positive definite matrices
+\[
+ Z_0=\begin{pmatrix}w&-g^\top\\-g&A\end{pmatrix},\qquad
+ Z_1=\begin{pmatrix}\theta&-v\\-v&j_0\end{pmatrix},\qquad c=1-w-\theta>0.
+\]
+Use weight $c$ for \eqref{eq:RS}, $w$ for \eqref{eq:test} with $h=\sum_i g_i h_i/w$ and $\theta$ for \eqref{eq:project} with $\tau=v/\theta$. In the two costs one can replace $gg^\top/w$ by $A$ and $v^2/\theta$ by $j_0$, respectively. Indeed the first difference is positive semidefinite and acts on a positive semidefinite quadratic form by \eqref{eq:cost}. This reasoning applies after integration.
+
+To describe the signed line cost take $z=s+t$, $x=\min(s,t)/z\in(0,1/2)$. On a line, give the sites the scalar coordinates
+\begin{equation}\label{eq:sites}
+ A_0=0,\qquad B_0=xz,\qquad C_0=z,\qquad D_0=(1-x)z .
+\end{equation}
+We use the letters $\mathsf A,\mathsf B,\mathsf C,\mathsf D$ for the sites and subscripts $a,b$ for their coordinates. The matrix $A$ is always written in italic. Put
+\begin{align*}
+ K(k,i,j)&=\rtr\big(h_i[F_{xz}]\,h_j[F_{(1-x)z}]\, h_k[F_z]^*\big),\\
+ \F&=\sum_{i,j} A_{ij}\{K(i,j,0)+K(i,0,j)-K(0,i,j)\}
+                   -\tfrac34 c K(0,0,0).
+\end{align*}
+The other order of $s,t$ gives the same directional average by changing $e$ to $-e$, taking adjoints and using symmetry of $A$. This cancels the $1/2$ in \eqref{eq:cost}. In particular,
+\begin{equation}\label{eq:organize}
+ \overline T\ \ge\
+ \overline{\int_0^\infty z\sum_i
+ \left[\sum_l g_l r_i h_l(r_i)+v r_i^2-\tfrac12 j_0 D_{\rm ang}(r_i)\right]\dd z}
+ -\mathcal I(\F),
+\quad
+ \mathcal I(f)=\int_0^{1/2}\int_0^\infty\overline f\, z\dd z\dd x ,
+\end{equation}
+where $r_i=r_i(z)$. Our task on the line is to upper bound $\mathcal I(\F)$ by an explicit linear combination of integrated two-site moments.
+
+
+\section{Reflection moments on a line}\label{sec:refl}
+\subsection{Trace coordinates}
+Let $P_a=V_a V_a^*$ and $R_a=1-2P_a$. A word $w$ stands for the ordered product $R_w$ of the corresponding reflections. The empty word denotes the identity. Each $R_w-1$ has finite rank even though the ambient space is infinite dimensional. Ordinary cyclic trace manipulations of these differences can be made on the finite-dimensional span of all the ranges involved.
+
+For two sites, take principal vectors $v,w$ in the two ranges, with $\langle v,w\rangle=r=\cos \alpha\in[0,1]$. In the plane of the pair, $R_bR_a$ rotates $v$ toward $w$ through $2\alpha$. The planes for different principal pairs are orthogonal. An intersection can be padded with an unused perpendicular axis, and zero singular values cause no problem. Consequently
+\[
+ V_a^*(R_bR_a)^i V_b = h_i[V_a^* V_b].
+\]
+For example, the word representation of $K(k,i,j)$ is
+\begin{equation}\label{eq:triword}
+ \rt P_A(R_B R_A)^i P_B(R_C R_B)^j P_C(R_A R_C)^k.
+\end{equation}
+Here and below the site subscripts stand for \eqref{eq:sites}.
+
+Partition $[0,1/2]$ using the rational cuts in \code{words.json}. Call each consecutive interval $J=[a,b]$ a band. All identities with bands ignore endpoints of measure zero. Use the normalized integral
+\[
+ [f]_J=\frac1{b-a}\int_a^b\int_0^\infty \overline f\,z\dd z\dd x.
+\]
+Set $\mathcal P$ to the partition $\{AB,CD\}$ on the first band, $\{A,BD,C\}$ on the last, and the four singletons elsewhere. A group of letters in this notation denotes a set. With $w|_S$ obtained by retaining only letters in $S$, define
+\begin{equation}\label{eq:gauge}
+ N(w)=\tfrac14\rt\left[(R_w-1)-\sum_{S\in\mathcal P}(R_{w|_S}-1)\right].
+\end{equation}
+This subtraction removes all within-group traces. When $x$ approaches a boundary, two sites in the same group may collide. Every pair in different groups stays a positive distance apart in units of $z$, uniformly within that band.
+
+The following are the exact rules used in the verification.
+\begin{enumerate}[label=(\roman*)]
+\item Delete adjacent equal letters, rotate cyclically, and reverse words at will. Words with at most one letter give zero. Under $[\,\cdot\,]_J$ we can additionally apply $(A\,C)(B\,D)$, by translation and reversal of the direction. Each of these operations respects the subtraction in \eqref{eq:gauge}.
+\item Suppose a polynomial in the reflections gives zero when all $P_a=0$ and when all projections outside any one group are set equal to zero. Then its real trace is evaluated by replacing each word by $4N(w)$. This follows by linearity of \eqref{eq:gauge}. In particular \eqref{eq:triword} has this property.
+\item For $l\ge0$ put
+\[
+ q_l(r)=\tfrac12\big(T^{\rm ch}_{2l}(r)-(-1)^l\big),\quad
+ M_l=\overline{\int_0^\infty z\sum_i q_l(r_i(z))\dd z}.
+\]
+We have $M_0=0$, $M_1=\D$ and $r h_i(r)=q_i(r)+q_{i+1}(r)$. For an alternating word $(XY)^l$ the two-plane calculation gives $N=\sum_i q_l(r_i(|X-Y|))$ if the letters are in different groups. It gives zero for letters in the same group. Thus
+\[
+ [N((XY)^l)]_J=L_{XY}M_l,\quad
+ \begin{array}{@{}ll@{}}
+ L_{AC}=1,& L_{AB}=L_{CD}=1/(ab),\\
+ L_{BC}=L_{AD}=\tfrac1{(1-a)(1-b)},&
+ L_{BD}=\tfrac1{(1-2a)(1-2b)}.
+ \end{array}
+\]
+An entry with zero denominator means zero, by the grouping rule. The factors follow by averaging the inverse square of the distance in units of $z$.
+\end{enumerate}
+
+For integrability, expand each $R$ as $1-2P$ before making the subtractions. Every surviving monomial in \eqref{eq:gauge} contains at least two transitions between groups in cyclic order. Write $D_{ij}=\Tr P_iP_j=\|V_i^*V_j\|_{\HS}^2$. A trace of projections is a trace of the cyclic chain of overlaps $V_i^*V_j$. The two chosen transitions have Hilbert--Schmidt norms $\sqrt{D_{ij}}$ and $\sqrt{D_{kl}}$. Bound all other factors in operator norm by one. The absolute trace is at most $(D_{ij}+D_{kl})/2$. The band integral is finite by rule (iii), and we obtain
+\begin{equation}\label{eq:coarse}
+ [|N(w)|]_J\le 3^{|w|}\max_{XY} L_{XY}\,\D/4 .
+\end{equation}
+
+\subsection{A sharper remainder for three letters}
+For a word on $A,B,C$ put $i=\#A$, $j=\#B$, $k=\#C$ and $w_0=w|_{AB}$. On every band,
+\begin{equation}\label{eq:tel}
+ \left|N(w)-N(w_0)\right|\le k(i+j)(iD_{AC}+jD_{BC}).
+\end{equation}
+To prove this, delete each $C$ successively by replacing $R_C$ with $1$. The term from its group in the subtraction of \eqref{eq:gauge} has the same effect as setting $R_A=R_B=1$. Cyclically rotate a deleted letter to the front. Its contribution to the difference is $-\frac12\rt P_C(U-\epsilon)$ for a product $U$ of the other reflections and the scalar $\epsilon\in\{-1,1\}$ given by the parity of the remaining $C$'s on $\ran V_C$. This has absolute value $\|(U-\epsilon)V_C\|_{\HS}^2/4$ by unitarity. Delete the $A$'s and $B$'s in $U$ from right to left. Every suffix then acts by a sign on $V_C$, so the norm is at most $2(i\sqrt{D_{AC}}+j\sqrt{D_{BC}})$. Sum over $C$'s and apply Cauchy--Schwarz. In particular the error term in \eqref{eq:tel} involves no inverse power of $x$ at zero.
+
+\subsection{Positive Gram terms within a band}
+Given a site label $a$ set $D_a^+=P_a$, $D_a^-=1-P_a$. The data use upper case for $+$ and lower case for $-$. Each basis row specifies a finite integer sum $U_i=\sum_{(v,w)} v R_w$. A local block is a symmetric positive definite matrix $L$ and gives the nonnegative quantity
+\begin{equation}\label{eq:gram}
+ \sum_{ij} L_{ij}\,[\rt D_a^s U_i D_b^t U_j^*]_J.
+\end{equation}
+Indeed this is the Gram pairing for $D_a^s U_i D_b^t$ with real Hilbert--Schmidt inner product. These factors are finite rank. Before using a block we verify that each factor vanishes whenever the projections are specialized as in rule (ii). We expand $(1-sR_a)U_i(1-tR_b)$, remove letters outside the selected group, and reduce adjacent repetitions without using cyclic equivalence. All coefficients vanish. In \eqref{eq:gram} one can first use idempotence and cyclicity to remove the repeated endpoint projection. The two factors of $1/2$ in $D_a^s,D_b^t$ cancel the factor four in rule (ii). This gives exactly the local expansion in \code{proof/refl.py}.
+
+
+\subsection{Squares which couple the bands}\label{sec:integrated}
+For a sign $s$ and integer $i\ge1$ set
+\[
+ U_{ab,i}=(R_bR_a)^{i-1}R_b+\one_{\{s=+\}}(-1)^i 1,\qquad
+ Y_i(k)=P_0 U_{0k,i}D_0^s .
+\]
+In this formula the subscript $0$ means the coordinate zero on the line. Each $U_{ab,i}$ is self-adjoint. The integral of $Y_i(k)$ over either half-line exists in Hilbert--Schmidt norm. In fact the term independent of $P_k$ vanishes by design. In each remaining product the first $P_k$ is preceded by a signed $P_0$, so the norm is bounded by a constant depending on $i$ times $\|F_k\|_{\HS}$.
+
+For $E$ a real symmetric positive semidefinite matrix define
+\[
+ C_E(a,b,d)=\sum_{ij} E_{ij}\rt P_a U_{ab,i}D_a^s U_{ad,j}.
+\]
+For either sign $t$ we have
+\begin{equation}\label{eq:global}
+ 2\mathcal I\big(C_E(A,B,C)+C_E(C,B,A)+t C_E(B,A,C)\big)\ge0 .
+\end{equation}
+Indeed consider the average Gram pairing with $E$ of the operators
+$\int_0^\infty(Y_i(k)+tY_i(-k))\,dk$. The two equal-sign regions are equal after the directional average, as are the two opposite-sign regions. In the positive quadrant first order the frequencies by size, using symmetry of $E$. Take $z$ the larger and $wz$ the smaller. The halves $w<1/2$ and $w>1/2$ give $C_E(A,B,C)$ and $C_E(C,B,A)$, using reversal and translation on the second half. In the mixed quadrant use $z$ equal to the sum of absolute frequencies and $xz$ equal to the smaller. The anchor is now the middle site $B$, and the two halves give equal integrals. Both Jacobians are $z$. Thus the full pairing is four times the indicated $\mathcal I$. All translations here conjugate all projections by a single unitary. Every product in this calculation is zero on each specialization of rule (ii), since the anchor disappears or one of its partners disappears. In particular the real-trace expansion applies to \eqref{eq:global} as well as to \eqref{eq:gram}.
+
+\subsection{Transport across a cut}
+There is additional information in $D_0=(1-x)z$. After the symmetry of rule (i), words supported on three sites can be represented on $ABC$ or $ABD$. The latter configuration has total length $(1-x)z$. Define
+\[
+ z'=(1-x)z,\qquad y=\frac{\min(x,1-2x)}{1-x}.
+\]
+On each side of $1/3$ we have $|dy|=dx/(1-x)^2$ and $z\dd z\dd x=z'\dd z'\,|dy|$ as positive integration measures. Relabel $ABD$ as $ABC$ when $x<1/3$ and as $CBA$ otherwise, using reversal of the line in the second case. Denote the relabeled word by $w'$. The cuts are chosen so the image of a band is a union of bands, and $1/3$ is a cut. These facts are verified rationally.
+
+For $w$ supported on $ABD$, the resulting identity is
+\begin{equation}\label{eq:transfer}
+ [N(w)]_J=\sum_{J'\subset y(J)}\frac{|J'|}{|J|}
+ \left([N(w')]_{J'}-\epsilon_{J,J'}[N(w'|_{AB})]_{J'}\right).
+\end{equation}
+Here $\epsilon_{J,J'}=1$ when $J$ is first or last and $J'$ is not first, and zero otherwise. To see the correction, note that on the first band $AB$ is grouped, and on the last band $BD$ is grouped. Under the two relabelings, respectively, these are both the new $AB$. That grouping is already imposed on the first target band. On any other target band one must subtract precisely the interaction within $AB$. A nonspecial source band never maps over the first band. All two-site terms in this correction have finite integrals.
+
+\subsection{Reading the certificate}
+To the signed integral $\mathcal I(\F)$ add \eqref{eq:global} for each entry of \code{global\_grams} and \eqref{eq:gram} for each local block. The global coefficients in a band carry the factor $|J|$, and the local coefficients use the normalized integrals directly. This increases the cost. Expand all terms by the rules above and apply \eqref{eq:transfer}. Use \eqref{eq:coarse} for four-site remainders and \eqref{eq:tel} for three-site remainders, retaining the signed pair term there. Reduce all pair terms by rule (iii).
+
+For clarity, if $L_l'$ is the total resulting coefficient of $M_l$, including all error costs in $L'_1$, put
+\[
+ P(r)=\sum_i g_i(q_i(r)+q_{i+1}(r))+v r^2-\sum_l L_l' q_l(r).
+\]
+Equations \eqref{eq:organize} and \eqref{eq:angularcost} reduce \eqref{eq:newX} to
+\begin{equation}\label{eq:verif}
+ P(r)-\tfrac12 j_0 D_{\rm ang}(r)\ \ge\ \frac{r^2}{2\rX},\qquad 0\le r\le 1.
+\end{equation}
+All matrices have a common positive denominator $D$. In the code the numerator of a normalized word coefficient uses the scale $8DN$, where $N$ is the common cut denominator. For instance a triangle word has factor $4/8$ before that scaling, and the global square in \eqref{eq:global} has factor $2$. The coefficients are added before applying absolute values. Thus cancellation between different parts of the proof is retained.
+
+
+\section{Angular averaging and asymmetric reflection}\label{sec:spherical}
+\subsection{From a projection to an acute triangle integral}
+We recall the three-dimensional angular argument of \cite[Section 2.3]{Report} to fix the normalization. With $\phi$ the angle between two directions, set $\phi_*=\phi$ for $\phi<\pi/2$ and $\phi_*=\phi-\pi$ for $\phi>\pi/2$. Let $\mathcal G$ act on the direction variable, with spherical probability measure and kernel
+$g(\phi)=2\phi_*/(\pi\sin^2\phi)$. The kernel is integrable in either direction uniformly in the other. Then
+\begin{equation}\label{eq:kernel}
+ \mathcal G\ge(\log 2)\Pi_1,\qquad
+ 2\ip Z{\mathcal G Z}
+ =\frac1{12\pi^2}\iint_{\rm acute}
+   \frac{\rtr F(k)^*F(l)F(k-l)}{|k\times l|^2}\dd k\dd l,
+ \qquad F(k)=\widehat Q(k).
+\end{equation}
+Here the sides of the triangle are the lengths of $k,l,k-l$.
+
+For the operator inequality, the spherical harmonic multiplier of $g$ is zero on even degrees. In odd degree $m$ it is
+\[
+ b_m=\frac2\pi\int_0^1\frac{\arccos t}{1-t^2}P_m(t)\dd t
+\]
+by the zonal integration formula for the Legendre polynomial $P_m(1)=1$. In degree one, integration by parts gives $b_1=\log 2$ using the integral of $\log\sin$ on a quadrant. With $c_j=\binom{2j}j/4^j$, the Legendre derivative recurrence gives
+\[
+ b_{2j+1}-b_{2j-1}=\left(\frac1{2j}+\frac1{2j+1}\right)c_j\left((-1)^j-c_j\right).
+\]
+Indeed $P_{m+1}-P_{m-1}=-(2m+1)(1-t^2)P_m'/(m(m+1))$. Integration by parts uses $P_{2j}(0)=(-1)^j c_j$ and $(2/\pi)\int_0^{\pi/2}P_{2j}(\cos t)\,dt=c_j^2$, the latter obtained by averaging the factored generating function $(1-we^{it})^{-1/2}(1-we^{-it})^{-1/2}$ over a period.
+
+The local minima decrease to zero. For the decrease, at even $j\ge2$ put $x=2j$, $N=x(x+1)^2(2x+5)$ and $D=(x+2)^2(x+3)(2x+1)$. The next negative increment dominates the positive one if
+\[
+ c_j\ge\frac{D-N}{D+N(x+1)/(x+2)}.
+\]
+The fraction is smaller than $3/(2x)$ since clearing denominators gives the positive difference $12x^4+92x^3+241x^2+243x+72$. Use $c_2=3/8$ and $c_j\ge 1/(2\sqrt j)$ by induction. The multipliers tend to zero since truncating the kernel gives compact operators converging in operator norm by the uniform integral bound. This proves the first part of \eqref{eq:kernel}.
+
+Expand the two line multipliers. Oddness of $g$ makes the four sign contributions identical after their signs are included. This gives
+\[
+ \ip Z{\mathcal G Z}=\frac1{(4\pi)^2}\iint
+ \frac{g(\angle(k,l))}{|k|^2 |l|^2}\rtr F(k)^*F(l)F(k-l)\dd k\dd l .
+\]
+Angular integrability and rapid radial decay suffice for absolute convergence. Cyclically permute the three vectors $-k,l,k-l$, which preserves the measure and the trace. The three numerators $\phi_*$ in the cyclic kernel sum to $\pi$ on acute triangles and to zero on obtuse triangles. All three denominators after absorbing the sine are the same squared cross product. This yields the second part of \eqref{eq:kernel}.
+
+\subsection{Symmetrization with unequal costs}
+We refine the reflected triangle estimate of \cite[Section 2.4]{Report}. Take $|k|$ longest and multiply by three, using the same cyclic invariance. Average the two orders of $l$ and $k-l$, then take $p=|l|/|k|\le q=|k-l|/|k|$ with a factor two. Write $r_i(a)$ for the ordered singular values of $F(a)$ when $a$ is a vector. At a fixed shape choose an $\epsilon\in(0,1)$ and three continuous nondecreasing piecewise affine functions $c,b,h$ that vanish on $[0,\epsilon]$. On each layer above $\epsilon$ use one of the two derivative triples
+\begin{equation}\label{eq:choice}
+ (c',b',h')=(1,0,0)
+ \quad\text{or}\quad (0,\alpha,1/(1+\alpha)),\qquad \alpha\ge0 .
+\end{equation}
+Write $f(t)=(1+t)h(t)$.
+
+The contribution from singular values $\min(r_i(k),\epsilon)$ of the long side will be paid for separately. For the remaining part, the symmetrized numerator has the upper bound
+\begin{equation}\label{eq:threecontrib}
+ \sum_i\left\{c(r_i(k))r_i(l)r_i(k-l)+b(r_i(k))r_i(k-l)^2+
+ \tfrac14 f(r_i(k))(1+r_i(2l-k))\right\}.
+\end{equation}
+For the $c$ term, the trace of a product of three matrices in absolute value is bounded by the sum of the products of their ordered singular values. This follows by writing each as a layer integral of partial isometries. A product of three such operators has norm at most one and rank at most the minimum of the three ranks. The same argument works for two factors.
+
+For the other term take $X=V_0$, $Y=V_k$, $C=V_l$, $D=V_{k-l}$ and the projections $P_C=CC^*$, $P_D=DD^*$. Choose singular columns $x_i,y_i$ for $X^*Y$ in the ranges of $X,Y$, so that $\langle x_i,y_j\rangle=r_i(k)\delta_{ij}$. For $x=x_i$, $y=y_i$ one has
+\begin{equation}\label{eq:asym}
+ \re\ip{x}{P_C y}
+ \le \alpha \|P_C y\|^2+\frac{\|P_C(x+y)\|^2}{4(1+\alpha)} .
+\end{equation}
+Multiplication of the difference by $4(1+\alpha)$ gives $\|P_C(x-(1+2\alpha)y)\|^2$. In the other ordering use $P_D$ and interchange $x,y$. Integrate these bounds in the layers of the second type. For the $b$ term the two compressions $C^*Y$ and $D^*X$ both have singular values $r_i(k-l)$. The trace bound for two factors proves its stated cost.
+
+For the remaining quadratic form, the vectors $x_i+y_i$ are orthogonal and have squared norms $2(1+r_i(k))$. Thus the operator $\sum_i h(r_i(k))|x_i+y_i\rangle\langle x_i+y_i|$ has ordered nonzero eigenvalues given by the nonzero entries of $2f(r_i(k))$. The largest $n$ eigenvalues of $P_C+P_D$ are $1+r_i(2l-k)$ by the two-plane decomposition. Apply the trace bound once more, including the averaging factor $1/2$, to conclude \eqref{eq:threecontrib}. This construction permits a different value of $\alpha$ for every shape cell and every layer.
+
+
+\section{A finite angular majorant}\label{sec:lens}
+\subsection{The shape measure}
+We describe one profile. Different profiles may use different meshes and cutoffs. For fixed $k$ put $l/|k|=\xi k/|k|+\eta e'$ with $e'$ uniform in the perpendicular unit circle, $\eta>0$. Write
+\[
+ P=p^2,\quad Q=q^2,\quad v=|2l-k|/|k|,\quad V=v^2=2P+2Q-1,
+ \, \xi=\tfrac12(1+P-Q),\quad H=\eta^2=P-\xi^2.
+\]
+In this section $Q$ is a squared side length. The domain $0<P\le Q\le1$, $P+Q>1$ describes precisely the shapes retained after symmetry. In fact these inequalities give $0<\xi\le P$ and $H>0$ in the interior. The other two angles are acute since the longest side has unit length. Absorbing the factor three for the longest side into \eqref{eq:kernel}, and before the factor two for sorting $p,q$, the measure is
+\[
+ d\mu(k)\dd\omega\dd\sigma(e'),\qquad
+ d\mu(k)=\frac{dk}{4\pi |k|},\qquad
+ d\omega=2\frac{d\xi\,d\eta}{\eta}=\frac{dP\,dQ}{2H},
+\]
+where $\sigma$ is the probability measure on the circle.
+
+\subsection{Small values}
+For each ordered singular value $r=r_i$, spend $\epsilon$ on the discarded part of the longest-side factor, and replace both short factors in the $c$ term by $(r-\epsilon)_+$. The discarded quantity is at most $\epsilon$ times the sum of the three products of the other two uncut values. This follows by telescoping and $c(t)\le t$. It is symmetric in the three sides. Undoing the longest-side restriction and using cyclic symmetry therefore bounds the loss by
+\[
+ \epsilon\int_{\rm all\ acute} r(k)r(l)\,d\mu(k)\dd\omega\dd\sigma(e').
+\]
+Here the coefficient of a single product is one because the unrestricted integral in \eqref{eq:kernel} has one third of the above measure. Use $2r(k)r(l)\le r(k)^2/p+p\,r(l)^2$ and exchange $k,l$. With $\phi=\angle(k,l)$, the unrestricted acute shape condition becomes $0<\cos\phi<\min(p,1/p)$, $d\omega=2\,dp\,d\phi/\sin\phi$, so
+\[
+ \int_{\rm all\ acute}\frac{d\omega}p=4\int_0^1\frac{\operatorname{arctanh} p}{p}\dd p
+ =4\sum_{j\ge0}\frac1{(2j+1)^2}\le6 .
+\]
+For the tail one can integrate $(2x+1)^{-2}$ over the positive half-line. We allow a total charge $8\epsilon \int r^2 d\mu$. The other terms of \eqref{eq:threecontrib} retain their full short or reflected factors.
+
+\subsection{Cells and weights}
+Fix rational $\lambda>1$ and use layer boundaries
+$1=z_0\ge z_1\ge\cdots\ge z_n=\epsilon>0$ (here $n$ is the mesh size). For a shape in the interior of a cell take
+\[
+ (i,j,k,h_*)=\left(\left\lfloor\log_\lambda(1/p)\right\rfloor,
+ \left\lfloor\log_\lambda(1/q)\right\rfloor,
+ \left\lfloor\log_\lambda(q/p)\right\rfloor,
+ \left\lfloor\log_\lambda v\right\rfloor\right).
+\]
+All cuts are straight lines with rational coefficients in $P,Q$. For the tail $i\ge n$, use the single convention $i=k=n,\ j=0$ and keep $h_*$. In this tail the true third index is at least $n-1$, as checked from $Q\ge\lambda^{2(n-1)}P$. Define, in each cell,
+\[
+ (A,X,Y,D)=\int_{\rm cell} 2\left(1,\frac1P,\frac1Q,\frac1V\right)d\omega .
+\]
+In the tail omit $X$ entirely and store zero. Its integrand will not be charged. The verifier clips rational polygons, checks the defining inequalities at every vertex, uniqueness of the cell indices, and equality of the sum of the planar areas with $1/4$. Different index cells have disjoint interiors. As a check on the integration, the sum of all $A$ before rounding must be $3\log(4/3)$. Indeed, undo the sorting of the short sides and integrate $0<p<1$ and $p/2<\cos\phi<p$. The sum is $2\int_0^1 (\operatorname{arctanh} p-\operatorname{arctanh}(p/2))\,dp$. The verifier checks the sum with its rounding allowance.
+
+Here is the integration rule in \code{proof/lens.py}. Each of
+\[
+ (P,Q)\longmapsto (1/P,Q/P),\quad(P/Q,1/Q),\quad(P/V,Q/V)
+\]
+takes lines to lines. For each denominator $B=P,Q,V$ respectively the absolute Jacobian is $B^{-3}$ and the transformed $H$ equals $H/B^2$. Thus each of the four integrals reduces to the area in $d\omega$. Green's formula gives that area as $|\oint\log H\,d\xi|$. On a segment with affine parameter $t\in[0,1]$, its squared height is
+$H_0(1-t)+H_1 t+\delta t(1-t)$ where $\delta=(\Delta\xi)^2$. Segments with $\Delta\xi=0$ need no computation. Otherwise factor the polynomial as $\delta(t+r)(1+s-t)$ with $r,s\ge0$. The mean log is
+\[
+ \log\delta + G(r)+G(s),\qquad
+ G(r)=(1+r)\log(1+r)-r\log r-1,\qquad G(0)=-1 .
+\]
+At boundary zeros the identity follows by truncating at $H=\gamma>0$ and letting $\gamma\downarrow0$. Only isolated vertices can have $H=0$ here, with at most logarithmic endpoint singularities along edges. The edge pieces of $H=\gamma$ shrink at least as fast as $O(\sqrt\gamma)$ in $\xi$. The code evaluates the formula using enclosing balls and rounds the four nonnegative weights up in units of $10^{-22}$.
+
+\subsection{Assigning the layers}
+Use the assignment principle in \cite[Section 3.3]{Report} with the shape-dependent slopes \eqref{eq:choice}. For $z_{s+1}<t\le z_s$ give the level length $\lambda^s$. For a product of level indicators assign the product to the vector maximizing its Euclidean length divided by its level length. Keep only that indicator, retaining the restrictions implied on the other levels. Indeed if another vector is $a$ times as long as the chosen vector, its level index must be at least $s+\lceil\log_\lambda a\rceil$. Thus its eligible levels above $\epsilon$ are bounded above by
+\[
+ Z(a)=z_{\min(n,\max(0,s+\lceil\log_\lambda a\rceil))},\qquad
+ B(a)=Z(a)-\epsilon .
+\]
+The shifts for $p,q,1/p,1/q,q/p,p/q,v,1/v$ are $-i,-j,i+1,j+1,k+1,-k,h_*+1,-h_*$ off the boundaries. In the tail the clipped indices are unchanged by the convention above for every $s<n$. In particular $c(Z(1/p))=0$, which explains the omission of $X$.
+
+At fixed shape, the chosen vector has uniform direction by rotation invariance. Replacing $|k|$ by its length multiplies the radial measure by the inverse square of its relative length. This accounts for exactly $A,X,Y,D$ for the choices $k,l,k-l,2l-k$. For the product $b(r(k))r(k-l)^2$, use
+$t^2\le\epsilon^2+\int_\epsilon^1\one_{\{t>u\}}\,d(u^2)$ and assign the constant part to $k$. Similarly bound $1+t$ by $1+\epsilon+(t-\epsilon)_+$ in the reflected term. Therefore the differential cost at a retained level $t$ in one cell is
+\begin{align}
+ dL(t)={}& A B(p) B(q)\,dc(t)
+   +\left[Xc(Z(1/p))B(q/p)+Yc(Z(1/q))B(p/q)\right]dt \nonumber\\
+ &+A Z(q)^2\,db(t)+Y b(Z(1/q))\,d(t^2)\nonumber\\
+ &+\tfrac14 A(1+Z(v))\,df(t)+\tfrac14 D f(Z(1/v))\,dt .
+ \label{eq:dL}
+\end{align}
+Here each $Z$ and $B$ is evaluated at the current layer. The first line comes from the three possible choices in the truncated triple product. The next two lines give the two choices in each remaining product. This derivation uses only upper bounds on nonnegative quantities. It permits ties and empty layers.
+
+In a profile, put $L_0=0.6931471805599<\log 2$ and use
+\begin{equation}\label{eq:profile}
+ D_{\rm profile}(r)=\left(8\epsilon r^2+\sum_{\rm cells}
+ \int_\epsilon^{\max(\epsilon,r)}dL(t)\right)/L_0 .
+\end{equation}
+The integral of the numerator bounds the right side of \eqref{eq:kernel}, summed over singular values. It is nonnegative. This and the operator comparison in \eqref{eq:kernel} justify division by $L_0$. In the data, $\alpha$ is a nonnegative integer divided by a common denominator dividing $10^{18}$. The code rounds $1/(1+\alpha)$ upwards at that scale, which only increases $h,f$ and their positive differential charges. It adds the piecewise quadratic increments in the integer variable $10^{12}r$ with continuity at every boundary. Finally take the convex average of the profiles using their positive integer weights normalized by the sum. This proves \eqref{eq:angularcost}.
+
+
+\section{A matrix Nash certificate and the first kinetic estimate}
+\subsection{Fourier minorant}
+Following the autocorrelation idea of \cite[Section 4.1]{Report}, use the new rational constant
+\[
+ \kappa=\frac{1349169}{400000}=3.3729225,\qquad
+ \rN=\left(\frac{(6/5)(3\pi/2)^{2/3}}{\kappa}\right)^{3/2}.
+\]
+For a positive semidefinite matrix function $B$ on $\R$ with entries in $H^1\cap L^1$, and $b>0$,
+\begin{equation}\label{eq:nash}
+ \int\tr (B')^2+b\tr\left(\int B\right)^2
+ \ \ge\ \kappa b^{2/3}\int\tr B^2.
+\end{equation}
+To see this, use the finite certificate in \code{nash.json}. Its 114 positive atom weights $w_i$ and locations $0<t_i\le L=82$ satisfy
+\begin{equation}\label{eq:minorant}
+ \xi^2+2\frac{\sin(L\xi)}{\xi}-\sum_i w_i\cos(t_i\xi)\ge\kappa,\qquad \xi\in\R,
+\end{equation}
+with the continuous value at zero. The function $C(r)=\int\tr B(y) B(y+r)\,dy$ is continuous, nonnegative and has integral $\tr(\int B)^2$. Hence this integral dominates its integral against the signed measure
+$\one_{[-L,L]}dr-\tfrac12\sum_i w_i(\delta_{-t_i}+\delta_{t_i})$.
+Its Fourier transform multiplier is the last two terms on the left in \eqref{eq:minorant}. Plancherel proves \eqref{eq:nash} for $b=1$ and applying that case to $B(b^{-1/3}\cdot)$ proves the general case.
+
+Here are details of the verification of \eqref{eq:minorant}. For $|\xi|\ge14$ use the lower bound $\xi^2-2/|\xi|-\sum_i w_i$. On the remaining positive half-axis use $\xi=(2i+1)h+h y$, $h=1/(2L)$, $|y|\le1$, with consecutive integer indices starting at zero. Expand through degree 11 in $y$, with enclosing balls. The sine quotient coefficients can be computed by multiplying back by $\xi$, since the center is nonzero. The full remainder is bounded by
+\[
+ (2L+\textstyle\sum_i w_i)(Lh)^{12}/12!
+\]
+by using the integral of $\cos(\xi t)$ on $[-L,L]$. Recursive subdivision and interval evaluation of the polynomial minus this remainder give strict lower bounds throughout. Evenness finishes the verification.
+
+\subsection{Changing the coordinate of a line}
+For any column $v$ of smooth compactly supported line functions, set $r=v^*v$ and $M=\int vv^*$. The change of variable in \cite[Section 4.2]{Report} yields
+\begin{equation}\label{eq:last}
+ \int |v'|^2+\tfrac b2\tr M^2
+ \ge\tfrac{\kappa b^{2/3}}2\int r^{5/3}+\tfrac19\int|(\sqrt r)'|^2.
+\end{equation}
+Indeed take $dy=(r+\delta)^{1/3}dz$ and $B(y)=vv^*/(r+\delta)^{1/3}$ in \eqref{eq:nash}. Then $\int B=M$ and $\int\tr B^2\to\int r^{5/3}$. Where $r>0$, let $e=v/\sqrt r$. The integrand of $\int\tr(B')^2dy$, expressed with respect to $dz$, is
+\[
+ \frac{(r')^2}{r+\delta}\left(1-\frac r{3(r+\delta)}\right)^2+
+ \frac{2r^2}{r+\delta}(|e'|^2-|e^*e'|^2).
+\]
+It vanishes at zeros, is bounded by $6|v'|^2$, and in the limit is at most
+$2|v'|^2-\frac29|(\sqrt r)'|^2$. Use dominated convergence. On a bounded interval the inequality extends to $H_0^1$ by extension by zero, approximation and lower semicontinuity. The vector norm is in $H^1$ and its weak derivative vanishes almost everywhere on its zero set.
+
+\subsection{Averaging the last line}
+Apply \eqref{eq:last} to $U$ on each line in direction $e$ at fixed transverse coordinate $y$. Write $M_e(y)=\int_{\R} Q(y+ze)\,dz$. Then
+\begin{equation}\label{eq:slice}
+ \E_e\int_{e^\perp}\tr M_e^2=\D/(2\pi).
+\end{equation}
+Indeed the plane Fourier transform is the restriction of $\widehat Q$. Integrate in plane polar coordinates using the Plancherel factor $(2\pi)^{-2}$, then use rotation invariance of the direction average. This requires no choice of eigenvectors. By \eqref{eq:newX}, \eqref{eq:last} gives
+\[
+ \frac T3\left(1-\frac u9+\frac{b\rX}{2\pi}\right)
+ \ \ge\ \frac{\kappa b^{2/3}}2 I .
+\]
+Taking $b=4\pi(1-u/9)/\rX$ proves the first comparison
+\begin{equation}\label{eq:dec}
+ \mathcal R\ \le\ \rN\rX\sqrt{1-u/9}.
+\end{equation}
+
+
+\section{The compression gap}\label{sec:gap}
+We now need a complementary estimate when the density varies slowly. Two inequalities will assign opposite signs to a common quantity. Write $P$ for the projection in $L^2(\R^3)$ onto the original orbitals. Define the multiplier $w$ and constants
+\begin{align}
+ c_*&=\sqrt{8\pi/\rN},\qquad w=c_*^{4/9}\rho^{2/9},\qquad
+ q_0=c_*^{4/3}/\K,\nonumber\\
+ S&=\Tr w^3 P=q_0\K I,\qquad
+ \Delta=S-\Tr(PwP)^3,\qquad \gamma=\Delta/S .\label{eq:gap}
+\end{align}
+Thus $0\le\gamma\le1$ by scalar Jensen in an eigenbasis of $PwP$ on the range of $P$. The fraction $\gamma$ is unchanged by a constant rescaling of $w$.
+
+\subsection{An inequality with a cubic occupation cost}
+Here we give the steps from \cite[Section 4.3]{Report} needed for arbitrary finite families. On an interval, let the rows of $U$ be in $H_0^1$ with values in a separable Hilbert space. Let $A(x)$ be uniformly bounded positive invertible on that space, with uniformly bounded inverse. Put $D=\int UAU^*$ and $G(x)=D-2\int_{-\infty}^x UAU^*$ with rows extended by zero. Expansion of
+$\int\|U'A^{-1/2}-GUA^{1/2}\|_{\HS}^2$ yields
+\begin{equation}\label{eq:sign}
+ \int\tr U'A^{-1}U'^*+\tfrac13\tr D^3
+ \ \ge\ 2\int\tr(UAU^*UU^*).
+\end{equation}
+The cross term integrates to $\int\tr G'UU^*$ and the last quadratic term integrates $-(\tr G^3)'/6$ from $G=D$ to $-D$. At each point, writing $R=U^*U$, the right hand integrand divided by two satisfies
+\[
+ \Tr A R^2\ \ge\ \Tr(A^{1/4}RA^{1/4})^2,
+\]
+since the difference equals $\|[A^{1/2},R]\|_{\HS}^2/2$.
+
+For a finite scalar family $v_i$ in a rectangle, or a box, write $r=\sum_i |v_i|^2$ and $\Gamma=\sum_i|v_i\rangle\langle v_i|$. Use $\mathcal T(v)=\sum_i\int|\nabla v_i|^2$ and $W_z(r)=\int|\partial_z\sqrt r|^2$. First on a rectangle with coordinates $y,z$, apply \eqref{eq:sign} in $y$ with $A=1$ and the $z$ coordinate in the fiber, using rows $\bar v_i$. The resulting term $2\tr(\int vv^*dz)^2$ combines with the $z$ kinetic energy by \eqref{eq:last} at $b=4$. With $K_N=\kappa4^{2/3}/2$ this gives
+\begin{equation}\label{eq:twocube}
+ \mathcal T(v)+\tfrac13\Tr\Gamma^3
+ \ \ge\ K_N\int r^{5/3}+\tfrac19 W_z(r).
+\end{equation}
+The orientation of the complex Gram matrix is immaterial to the trace of its powers. For bounded real $V$, maximization in $r$ gives
+\[
+ \int V r-\mathcal T(v)-\tfrac13\Tr\Gamma^3+\tfrac19 W_z(r)
+ \le\frac{\rN}{15\pi}\int V_+^{5/2}.
+\]
+Diagonalize $\Gamma$ with positive eigenvalues $s_i$ and orthonormal eigenvectors $\phi_i$. Apply the last bound to $(4s_i-t)_+^{1/4}\phi_i$ with potential $V-t$ and integrate in $d\nu=dt/(2\pi\sqrt t)$ over $t>0$. For $u_i(t)=(4s_i-t)_+^{1/2}$ the beta integrals are
+\[
+ \int u_i\,d\nu=s_i,\quad
+ \int(tu_i+u_i^3/3)\,d\nu=2s_i^2,\quad
+ \int(V-t)_+^{5/2}d\nu=\tfrac5{32}V_+^3 .
+\]
+For any such integrable family of densities $r_t$, Cauchy--Schwarz applied to $|\partial_z r|^2/(4r)$ gives $\int W_z(r_t)\,d\nu\ge W_z(\int r_t\,d\nu)$. In these uses, $r_t$ is a finite sum with integrable nonnegative coefficients. At zeros use the norm derivative convention. Thus
+\[
+ \int V r-\mathcal T(v)-2\Tr\Gamma^2+\tfrac19 W_z(r)
+ \le\frac{\rN}{96\pi}\int V_+^3 .
+\]
+Apply \eqref{eq:sign} once again in a third coordinate, with this rectangle as fiber, to cancel the quadratic cost. Maximizing $Vr-\rN V_+^3/(96\pi)$ in $V$ gives
+\begin{equation}\label{eq:threecube}
+ \mathcal T(v)+\tfrac13\Tr\Gamma^3
+ \ \ge\ \tfrac43 c_* \int r^{3/2}+\tfrac19 W_z(r) .
+\end{equation}
+All the slicing assertions can first be used on smooth compactly supported families. Approximation in $H_0^1$ gives the stated extensions by the Sobolev embedding in dimensions at most three and lower semicontinuity of the norm derivative. No derivatives of a variable eigenbasis are used.
+
+\subsection{Distributing occupations over scales}
+Choose the orthonormal basis $u_i$ of $\ran P$ to diagonalize $PwP$, with eigenvalues $s_i=\int w |u_i|^2>0$. These are positive since $w>0$ wherever any orbital is nonzero. A constant unitary preserves the density and all the directional kinetic sums. With the two decreasing step functions $p,h$ specified below write
+\[
+ \int_0^\infty p=1,\quad A=\int p^3,\quad H=\int h^3,\quad
+ F(r)=\int_0^\infty p(y)h(y/r^{3/2})\,dy,\quad F(0)=0.
+\]
+At scale $t>0$ put $a_i(t)=s_i^{3/2}p(ts_i^{3/2})$. Apply \eqref{eq:threecube} to $\sqrt{a_i(t)}u_i$ and integrate in $dt$. The kinetic sum is $T$, the gradient gain is at least $W_z/9$, and the integrated trace penalty is $(A/3)\sum_i s_i^3$. For $r_t=\sum_i a_i(t)|u_i|^2$, use the tangent inequality
+\[
+ r_t^{3/2}\ge\tfrac32 r_t\sqrt{X_t}-\tfrac12 X_t^{3/2},\qquad
+ X_t=\rho w^{3/2}h(tw^{3/2})^2 .
+\]
+Since $c_*\sqrt\rho=w^{9/4}$, setting $r_i=s_i/w$ where $\rho>0$ gives
+\begin{equation}\label{eq:tangent}
+ T-\tfrac19 W_z\ \ge\
+ \sum_i\int w^3|u_i|^2\left(2F(r_i)-\tfrac23 H-\tfrac13 A r_i^3\right).
+\end{equation}
+All terms vanish on $\{\rho=0\}$ with this weighted convention.
+
+The step data in \code{groups.json} have positive breakpoints $x_i$ and give downward jumps $p_i,h_i\ge0$ at $x_i$, with value zero above the final breakpoint. Specifically divide the first column and third column by \code{den} to get $x_i,h_i$. Normalize the second by its scalar product with $(x_i)$ to get $p_i$. With $k=29/4$, $J=0.987961$ and the positive rational $\ell$ in the data,
+\begin{equation}\label{eq:groupcert}
+ 2F(r)-\tfrac23 H-\tfrac13 A r^3+\tfrac k3(1-r^3)-\ell(r^2-r^3)\ \ge\ J
+ \qquad(r\ge0).
+\end{equation}
+To verify it set $r=z^2$. Then $F(z^2)=\sum p_i h_j\min(x_i,x_j z^3)$ is concave in $z^3$. On each subinterval of $[0,2]$ replace this function by the chord in $z^3$. Check the resulting polynomial of degree at most six by the exact coefficient test in Section~\ref{sec:checks}. For $z\ge2$, $F$ is nondecreasing and $4(3\ell-A-k)>2\ell$, so the polynomial part is increasing as well.
+
+The $\ell$ term integrates to zero since $\int w |u_i|^2=s_i$. The term multiplied by $k/3$ contributes exactly $k\Delta/3$. Inserting \eqref{eq:groupcert} into \eqref{eq:tangent} proves
+\begin{equation}\label{eq:minusgap}
+ T-\tfrac19 W_z\ \ge\ q_0(J-k\gamma/3)\K I .
+\end{equation}
+
+
+\section{A piecewise tilt on a rectangle}\label{sec:tilt}
+We adapt the tilted moment argument of \cite[Appendix E.2]{Report}. We use a common change in the exponents of two multipliers at two switch points. This keeps the derivative penalties uniform while changing the integrated potential. Those constants enter the comparison with a positive compression gap.
+
+\subsection{Statement}
+Use a bounded open rectangle with coordinates $y,z$ and Dirichlet boundary conditions. For positive smooth weights $b,V$ on its closure, set
+\[
+ \alpha_y=1,\quad \alpha_z=3/4,\quad B_j=b^{-\alpha_j},\quad
+ v_j=b^{\alpha_j/2-1}v,\quad Z_j=\partial_j\log V .
+\]
+In this section the subscript on $v_j$ means multiplication by the indicated weight. Define the forms
+\begin{align*}
+ \T_b[v]&=\sum_{j=y,z}\int B_j |\partial_j v_j|^2,\\
+ \mathcal V[v]&=\int V |v|^2+\sum_{j=y,z}\int B_j
+ (d_j Z_j\partial_j |v_j|^2-k_j Z_j^2 |v_j|^2).
+\end{align*}
+The constants are
+\begin{align}
+ p&=2/21,\qquad d=1/12,\quad d_y=d/6,\quad
+ d_z=17/144+d/9,\nonumber\\
+ k_y&=d_y^2+p^2/4,\qquad k_z=d_z^2+p^2/4+8(d_z-d/8)^2,
+ \qquad \rS=1.00151987 .\label{eq:tiltcons}
+\end{align}
+
+\begin{lemma}\label{lem:rectangle}
+For any finite family $v^{(i)}\in H_0^1$ on the rectangle, with sum of outer products $\Gamma$,
+\begin{equation}\label{eq:rect}
+ \sum_i\big(\mathcal V[v^{(i)}]-\T_b[v^{(i)}]\big)-2\Tr\Gamma^2
+ \ \le\ \frac{\rN\rS}{96\pi}\int b^2 V^3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Integration by parts makes $\mathcal V$ bounded multiplication. The form $\T_b-\mathcal V$ is closed and semibounded, with shifted form norm equivalent to $H_0^1$. Its operator has compact resolvent by compact embedding. Write $-\sigma_i$ for the finite list of strictly negative eigenvalues, with normalized orthogonal eigenfunctions $\phi_i$. The left side in \eqref{eq:rect} is at most $\sum\sigma_i^2/8$ by dropping the nonnegative spectrum and completing the Hilbert--Schmidt square against $\Gamma$.
+
+For $t>0$ put $r_i=(\sigma_i-t)_+^{1/2}$, $\rho_t=\sum r_i|\phi_i|^2$ and $\tau_t=\sum r_i^3|\phi_i|^2=\tfrac32\int_t^\infty\rho_s\,ds$. Set
+\[
+ q_j=b^{\alpha_j-2}\rho_t,\qquad
+ A_j=\sum_i r_i|\partial_j(b^{\alpha_j/2-1}\phi_i)|^2,\qquad
+ W_j=|\partial_j\sqrt{q_j}|^2\le A_j .
+\]
+Here $A_j,W_j$ are pointwise quantities. Define $H_0=179/200$, $w_0=9/8$ and $\zeta=91/100$. On $0<x\le1$ put $H(1)=H_0$, $w(1)=w_0$, and extend $H,w$ by continuous power laws
+\begin{equation}\label{eq:switch}
+ H(x)=a x^{-P},\qquad w(x)=b_0 x^{-q},\qquad q=P-d,\qquad
+ P=\begin{cases}
+ d &0<x\le 3/500,\\
+ p &3/500<x\le 97/250,\\
+ -p &97/250<x\le1.
+ \end{cases}
+\end{equation}
+Thus $a,b_0$ are constants on each piece, determined from the right endpoint. The letter $w$ is local to this proof. Use
+\[
+ L(x)=\tfrac12\int_0^x (3-w(s)^2)H(s)\,\frac{ds}{\sqrt{s}},\qquad
+ K=\left(1+\frac{L(1)-2}{H_0}\right)^{-1}>0 .
+\]
+At each spatial point take $x=t/(KV)$, $v=\min(x,\zeta^{-2})$, and the multipliers
+\[
+ \begin{array}{c|cccc}
+       &H&h_y&h_z& f\\ \hline
+ 0<x\le1&H(x)&H&H&(H^2 w(x))^{1/6}\\
+ x>1&H_0&H_0 v^{-1/2}&H_0 v^{-1/8}&(H_0^2 w_0)^{1/6}v^{d_y}.
+ \end{array}
+\]
+They are positive and Lipschitz for each fixed $t$ and $h_y,h_z\le H$. Define
+\[
+ F=f^{3/2}h_y^{-1/4},\quad g=F^{1/2}h_z^{1/4},\quad
+ M=f^{12}/h_y^3,\quad \omega=F^{8/3}h_z^{1/3}.
+\]
+In the inner interval $M=H w(x)^2$ and $\omega=H w(x)^{2/3}$. Outside, $M\le H_0 w_0^2\zeta^{-2(12 d_y+3/2)}<4H_0-2$.
+
+\smallskip\noindent\textbf{The two kinetic terms.}
+In \eqref{eq:sign} along $y$ take rows $\sqrt{r_i} f b^{-1/2}\bar\phi_i$ in the $z$ fiber and $A=b f^2/h_y$. The boundary matrix $D$ is the Gram matrix for multiplication by $f^4/h_y$ in the weighted family $\sqrt{r_i}\phi_i$. Its cube has trace at most $\int M\tau_t$. For completeness, if $B\ge0$ is finite rank and $C>0$ bounded with bounded inverse, then
+\[
+ \Tr (B^{1/2}CB^{1/2})^3\le \Tr B^3 C^3 .
+\]
+Let $s_i>0$ be the singular values of $C^{1/2}B^{1/2}$ with right and left singular vectors $e_i,f_i$. Set $L=\sum s_i^6$, $a_i=s_i^6/L$ if $L>0$. Apply the three-lines theorem in $0\le\re z\le1$ to
+$\sum a_i^{1-z/2}\langle f_i,C^{3z/2}B^{3z/2}e_i\rangle$,
+using powers supported on the range for $B$ and inner products linear in the second variable. The boundary bounds are $1$ and $\|C^{3/2}B^{3/2}\|_{\HS}$ by unitarity on the supports and Cauchy--Schwarz. At $1/3$ the value is $L^{1/6}$, proving the assertion. Use $B=\sum r_i|\phi_i\rangle\langle\phi_i|$ and $C=f^4/h_y$.
+
+The right side of \eqref{eq:sign} dominates twice the integrated squared Gram trace for the transverse vectors $\psi_i=\sqrt{r_i} F b^{-1/4}\phi_i$ by the commutator inequality following \eqref{eq:sign}. Apply \eqref{eq:last} with parameter $4$ in the transverse coordinate of speed $\tilde b=b^{3/4} F h_z^{-1/2}$, to $\tilde b^{-1/2}\psi_i=\sqrt{r_i}g b^{-5/8}\phi_i$. The change preserves the Gram matrix. It is valid for $H_0^1$ by approximation because the speed is positive Lipschitz and bounded away from zero at fixed $t$. The local power becomes $b^{-4/3}\omega\rho_t^{5/3}$ in the original coordinate.
+
+Let $P,\beta_y,\beta_z$ be the derivatives of $\log H,\log f,\log g$ with respect to $\log V$, and $\delta_y=0,\delta_z=1/9$. Expanding the last two steps gives
+\begin{align}
+ 0\le{}&\int\left(M\tau_t/3-K_N b^{-4/3}\omega\rho_t^{5/3}\right)\nonumber\\
+ &+\sum_j\int B_j h_j\left[A_j-\delta_j W_j
+  +(1-\delta_j)(\beta_j Z_j\partial_j q_j+\beta_j^2 Z_j^2 q_j)\right].
+ \label{eq:tiltsq}
+\end{align}
+The coefficient $1-\delta_z$ occurs twice because the density derivative in \eqref{eq:last} also differentiates the factor $g$.
+
+\smallskip\noindent\textbf{Using the negative eigenfunctions.}
+Take the real part of the weak equations with tests $H\phi_i$, multiply by $r_i$ and sum. This gives
+\begin{align*}
+ \sum_j\int B_j H A_j
+ &=\int H((V-t)\rho_t-\tau_t)\\
+ &\quad+\sum_j\int B_j H\big((d_j-P/2)Z_j\partial_j q_j
+ +(d_j P-k_j)Z_j^2 q_j\big).
+\end{align*}
+In \eqref{eq:tiltsq} use $h_j A_j\le H A_j-(H-h_j)W_j$. After substitution the remaining derivative expression divided by $B_jH$ is at most
+\[
+ -(1-r)W_j+(r\beta_j+d_j-P/2)Z_j\partial_j q_j+
+ (r\beta_j^2+d_jP-k_j)Z_j^2 q_j,\quad r=(1-\delta_j)h_j/H.
+\]
+Using $|\partial_j q_j|\le2\sqrt{q_jW_j}$, it suffices to check
+\begin{equation}\label{eq:tilttest}
+ k_j\ge d_j^2+P^2/4+\frac{r}{1-r}(\beta_j+d_j-P/2)^2.
+\end{equation}
+At $r=1$ the last term may be omitted precisely when its square vanishes. On each inner piece, then on $1<x<\zeta^{-2}$ and on $x>\zeta^{-2}$, we use the following values of $(P,\beta_y,\beta_z)$, respectively,
+\[
+ \left(P,\ P/3+q/6,\ 3P/8+q/8\right),\qquad
+ (0,-d_y,-3d_y/4-1/32),\qquad (0,0,0).
+\]
+In the inner range use $r=1,8/9$ for $y,z$ respectively. The identities $\beta_y-P/2=-d/6$ and $\beta_z-P/2=-d/8$ hold for all three powers. This is why we use the common increment in \eqref{eq:switch}. In the middle range use $r\le1,8/9$, and in the outer range $r=\zeta,(8/9)\zeta^{1/4}$. All tests in \eqref{eq:tilttest} hold by direct substitution, checked in \code{proof/tilt.py}. At switches the derivative formulas are needed only almost everywhere, and $\nabla V$ vanishes almost everywhere on each level set.
+
+
+\smallskip\noindent\textbf{Integrating the energy shift.}
+We have proved
+\[
+ 0\le\int\left[H(V-t)\rho_t-(H-M/3)\tau_t-K_N b^{-4/3}\omega\rho_t^{5/3}\right].
+\]
+Use $d\nu=2\,dt/(\pi\sqrt t)$ here. The identity $\iint 2t\rho_t\,d\nu=\sum\sigma_i^2/2$ and the integral formula for $\tau_t$ imply
+\begin{align*}
+ \tfrac12\sum\sigma_i^2&\le\iint
+ [\mathcal B(t)\rho_t-K_N b^{-4/3}\omega\rho_t^{5/3}]\,d\nu,\\
+ \mathcal B(t)&=H(V-t)+2t-
+ \tfrac32\sqrt t\int_0^t(H(s)-M(s)/3)\,\frac{ds}{\sqrt s}.
+\end{align*}
+The finite spectral family, bounded energy support and $P+2q<1/2$ on each inner piece ensure integrability at this step. In particular $\rho_t^{5/3}$ has uniformly bounded integral by the two-dimensional Sobolev embedding.
+
+For $x\le1$ the potential is $\mathcal B(t)=V H(x)\mathcal P(x)$ where
+\[
+ \mathcal P(x)=1-Kx+\frac{K}{H(x)}(2x-\sqrt{x}\,L(x)).
+\]
+Thus $\mathcal P(1)=0$ by the choice of $K$. For $x>1$,
+\[
+ \partial_t(\mathcal B(t)/\sqrt t)=
+ -H_0 V/(2t^{3/2})+(2-4H_0+M(t))/(2\sqrt t)<0.
+\]
+The latter range gives no positive contribution.
+
+We give the finite checks for $\mathcal P$ and the energy integral. On a piece of \eqref{eq:switch} put $m=84P$, $n=m-7$, and $x=u^{84}$. Integration from the left endpoint gives
+\[
+ L(x)=c+\frac{3a\,u^{42-m}}{1-2P}-
+             \frac{a b_0^2 u^{42-m-2n}}{1-2P-4q},
+\]
+with $c=0$ on the first piece and the subsequent values fixed by continuity. Hence the polynomial $X(u)=\mathcal P(u^{84})$ there is
+\begin{align*}
+ X(u)={}& 1-K\left(1+\frac{3}{1-2P}\right)u^{84}
+   +\frac{2K}{a}u^{84+m}
+   +\frac{K b_0^2}{1-2P-4q}u^{84-2n}
+   -\frac{Kc}{a}u^{42+m}.
+\end{align*}
+On each of the three intervals in $u$, say $[l,h]$, take endpoints
+$h-(h-l)(1-i/512)^2$, $0\le i\le512$. The verifier divides the derivative by its lowest monomial power of $u$ and bounds the result above term by term on these panels. The positive coefficients use the right endpoints and the negative ones use the left endpoints. The upper bounds are strictly negative. By continuity at the switches and the value at one, $X$ is nonnegative throughout.
+
+Maximization over $\rho_t$ costs at most $\rN b^2\mathcal B(t)_+^{5/2}/(15\pi\omega^{3/2})$. Dividing by four and substituting $x=u^{84}$ proves the lemma provided
+\begin{equation}\label{eq:inttilt}
+ \frac{16\sqrt K}{5\pi}\,84 \sum_{[l,h]}\frac{a}{b_0}
+ \int_l^h u^{34} X(u)^{5/2}\,du\le \rS .
+\end{equation}
+The exponent $34=84(1/2-d)-1$ is the same on all three pieces since
+$H(x)/w(x)=(a/b_0)x^{-d}$. On each panel take $c_0$ equal to the positive square root of the midpoint value of $X$. Use
+\[
+ X^{5/2}\le\frac{5c_0X^2+15X^3/c_0-5X^4/c_0^3+X^5/c_0^5}{16}.
+\]
+This is the degree-three Taylor upper bound for $\sqrt X$ at $c_0^2$, multiplied by $X^2$. The fourth derivative is negative on the positive axis and the inequality extends to zero. Integrating powers exactly in form and enclosing the values by ball arithmetic gives an upper bound below $1.001519863$. This proves \eqref{eq:inttilt} and \eqref{eq:rect}.
+\end{proof}
+
+\section{Retaining part of the gap in the weighted estimate}
+\subsection{Cubic trace inequality}\label{sec:cubic}
+Let $P$ be a finite-rank projection, $0\le Q\le d_0\,1$ positive trace class, and $W$ a bounded positive operator. Write
+\[
+ a=W^{1/2},\quad A=aPa,\quad Y=aQa,\quad
+ S_W=\Tr W^3 P,\quad \Delta_W=S_W-\Tr A^3 .
+\]
+In this section $W$ denotes the operator, distinct from the scalar gradient integral in Section 1.
+
+\begin{lemma}\label{lem:cubic}
+For $\alpha=d_0=2/5$ and $c=353/100$,
+\begin{equation}\label{eq:cubic}
+ \Tr(A+Y)^3\le S_W-(1-\alpha)\Delta_W+
+               3\Tr W^3 Q + c\Tr W Y^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+This is a noncommutative polynomial certificate. Put $p=P$, $q=Q/d_0$, and $w=W$ within a word. Taking real traces, the difference between right and left equals
+\begin{align*}
+ &\alpha\big(\rt w^3p-\rt(wp)^3\big)+3d_0\big(\rt w^3q-\rt wpwpwq\big)\\
+ &\hspace{16mm}{}-3d_0^2\rt wpwqwq-d_0^3\rt(wq)^3+cd_0^2\rt w^2qwq .
+\end{align*}
+The file \code{cubic.json} expresses this as four sums
+\[
+ \frac{1}{D}\sum_{i,j} G_{ij}\rt w M_i^* B M_j ,
+ \qquad B\in\{p,1-p,q,1-q\},
+\]
+where $D$ is a positive integer and each $G$ is a positive definite integer matrix. Each $M_i$ has rows of data $(h,u,v)$ indicating the sum $\sum h\,u w v$ with $u,v$ words in $p,q$. Each sum is nonnegative by the Gram representation with factors $B^{1/2}M_i w^{1/2}$. For $B$ a complement, each monomial in $M_i$ contains $p$ or $q$, so the traces are legitimate also in infinite dimension.
+
+The routine \code{proof/cubic.py} checks all four Gram matrices of sizes $7,8,13,11$ by their leading principal determinants. For the identity, rotate each word to start at a $w$, collapse $pp$ to $p$, and take the lexicographically least cyclic shift of the word or its reversal. The code subtracts the four expansions from $D$ times the displayed difference. Each of the 114 resulting coefficients is exactly zero. This proves \eqref{eq:cubic} without any operator comparison between $A^2$ and $W^2$.
+\end{proof}
+
+\subsection{A low-momentum population}
+We use the added-state method of \cite[Appendix J]{Report}, with a different radius law and Lemma~\ref{lem:cubic}. On a box containing the original supports in its interior fix $\delta>0$, let $\rho_\delta=\rho+\delta$, $h=\rho/\rho_\delta$, and let
+\[
+ \sigma=t_0(6\pi^2\rho_\delta)^{1/3},\qquad
+ \nu(s)=\frac{s^{49/3}e^{-s^{1/3}}}{3\cdot48!},\qquad
+ f_t^2=d_0 h\,\nu(t/\sigma),\quad f_t\ge0.
+\]
+The measure $\nu(s)\,ds/s$ is a probability measure for which $s^{1/3}$ has the gamma distribution of shape 49 and unit rate. Write $m_j=\int s^j\nu(s)\,ds/s$ and determine $t_0>0$ by
+\begin{equation}\label{eq:occupation}
+ B=d_0 t_0^3 m_3=1893/100000,\quad D_0=d_0 t_0^5 m_5,\quad
+ m_3=57!/48!,\quad m_5=63!/48!.
+\end{equation}
+Define $Q$ by integrating the outer products of $f_t(x)e^{ip\cdot x}$ over $|p|\le t$ with measure $dp\,dt/((2\pi)^3t)$. Equivalently $Q=\int f_t\Pi_t f_t\,dt/t$ with $\Pi_t$ the Fourier ball projection on the full space and functions extended by zero. Thus $Q\le d_0$ by dropping the projection and integrating. The diagonal density is
+\[
+ \int_0^\infty\frac{t^3 f_t^2}{6\pi^2}\,\frac{dt}{t}=B\rho ,
+\]
+so the operator is positive trace class. The family belongs to the square-integrable ensemble space with values in $H_0^1$. Indeed, with $s=t/\sigma$ on $\rho>0$,
+\[
+ \partial_j f_t=f_t\left(1-h+h(s^{1/3}-49)/9\right)\partial_j\log\sqrt\rho .
+\]
+Under the $t^3 f_t^2$ weight in $dt/t$, $s^{1/3}$ has shape $58$. The bracket has mean one and second moment $1+58h^2/81$. The cross term between the real amplitude and the derivative of the phase has zero real part. Averaging $|p|^2$ over a ball gives $3t^2/5$. Hence the total added kinetic energy is
+\begin{equation}\label{eq:addenergy}
+ \K D_0\int \rho\rho_\delta^{2/3}+
+ B\int(1+58h^2/81)|\nabla\sqrt\rho|^2 .
+\end{equation}
+The amplitude formula is also valid in the Sobolev calculation at zeros by factoring out $\sqrt\rho$. The factor $B$ in the second term is the added density relative to $\rho$.
+
+\subsection{Cost of two added states}
+Take $W=a^2$ with $a$ a positive constant times $\rho_\delta^{1/9}$. Then $W=C\sigma^{2/3}$ for a constant $C>0$, and
+\begin{equation}\label{eq:minbound}
+ \Tr W Y^2\le\eta\chi d_0 B S_W,\quad
+ \eta=\sqrt{\frac{108\cdot107}{106\cdot105}},\qquad
+ \chi=2\sum_{j=0}^{48}\binom{57+j}{j}2^{-58-j}.
+\end{equation}
+To see this, write $\Tr W Y^2=\Tr W^2 Q W Q$. At two fixed radii $t,v$, the momentum integral is a product pairing of the transforms of $Wf_t f_v$ and $W^2 f_t f_v$ at a momentum difference. For each difference the overlap volume is at most the smaller ball volume. Apply the weighted arithmetic-geometric mean to the absolute product, then Plancherel. The contribution is bounded by
+\[
+ \frac{\min(t,v)^3}{6\pi^2}\int W^3 f_t^2 f_v^2
+ \,\frac{\omega W+(\omega W)^{-1}}{2},
+\]
+where $\omega>0$ depends only on $t,v$. The products are integrable by the trace-class construction at fixed $\delta$.
+
+At a spatial point let $u=(t/\sigma)^{1/3}$, $r=(v/\sigma)^{1/3}$. Under the two radius laws these are independent gammas of shape 49. Weight by $\min(u,r)^9$. Its mean divided by $m_3$ is twice the probability that a gamma of shape 58 is smaller than an independent gamma of shape 49. Integration of the integer-shape survival polynomial gives $\chi$. Under this weighting and normalization $L=u+r$ has shape 107, by changing to $L,u/L$. Choose
+\[
+ \omega=\frac{a_0}{C(t^{1/3}+v^{1/3})^2},\qquad
+ a_0=\sqrt{\E L^2/\E L^{-2}} .
+\]
+Then $\omega W=a_0/L^2$ and the mean of the arithmetic-geometric factor is
+$\sqrt{\E L^2\,\E L^{-2}}=\eta$. Integrating and using $h^2\le h$ proves \eqref{eq:minbound}. Since $\Tr W^3 Q=B S_W$, Lemma~\ref{lem:cubic} gives
+\begin{equation}\label{eq:Mbound}
+ \Tr(a(P+Q)a)^3\le M S_W-(1-\alpha)\Delta_W,\qquad
+ M=1+3B+c\eta\chi d_0 B .
+\end{equation}
+
+
+\subsection{Recombining the directions}\label{sec:recombine}
+Let $\xi=(1,3/4,9/16)$, set $R'=\rN\rS$, and choose
+\[
+ a=\left(\frac{8\pi (1+B)^3}{R'M^2}\right)^{1/9}\rho_\delta^{1/9},
+ \qquad b=a^{3/4},\qquad V=\sqrt{32\pi(1+B)/R'}\,\sqrt{\rho_\delta}.
+\]
+For a finite family $v_i$ with occupation operator $\Gamma$, take the first-coordinate test \eqref{eq:sign} with rows $a^{1/2}\bar v_i$ and transverse multiplier $A=a$. By the commutator inequality, the right side dominates twice the integrated squared Gram trace for $a^{3/4}v_i$. Apply Lemma~\ref{lem:rectangle} to these vectors in the remaining two coordinates. With the constants in \eqref{eq:tiltcons} this gives a variant of \cite[Equation (J5)]{Report}.
+\begin{align}
+ &\sum_{i,j}\int|\partial_j v_i+(\xi_j/2)(\partial_j\log a)v_i|^2
+       +\tfrac13\Tr(a\Gamma a)^3\nonumber\\
+ &\hspace{22mm}\ge\int dx_1\sum_i\mathcal V[a^{3/4}v_i]
+       -\frac{R'}{96\pi}\int a^{3/2}V^3 .\label{eq:combined}
+\end{align}
+For the two transverse terms this uses
+$b^{\alpha_j/2-1}a^{3/4}v=a^{\xi_j/2}v$.
+
+Take $\Gamma=P+Q$. This is valid by approximating the added ensemble in $L^2$ of the parameter measure with values in $H_0^1$ by finite simple functions. Strong measurability follows from the explicit amplitude and momentum cutoff. The quadratic form sums converge by Cauchy--Schwarz since at fixed $\delta$ the coefficients and first derivatives are bounded. The occupation operators converge in trace norm by integrating
+$\||u\rangle\langle u|-|v\rangle\langle v|\|_1\le(\|u\|+\|v\|)\|u-v\|$, so their weighted cubic traces converge as well.
+
+Use \eqref{eq:Mbound} on the left. As $\delta\downarrow0$, we have
+\begin{align}
+ \int\big[(1+B)a^{3/2}V\rho-\tfrac{R'}{96\pi}a^{3/2}V^3
+             -\tfrac M3 a^6\rho\big]&\longrightarrow Y\K I,\nonumber\\
+ \frac{S_W}{\K I}\longrightarrow \frac YM,\qquad
+ \frac{\Delta_W}{S_W}&\longrightarrow\gamma,\qquad
+ Y=q_0\rS^{-2/3}(1+B)^2 M^{-1/3}.\label{eq:Y}
+\end{align}
+Here $Y$ is a scalar from now on. These identities follow by direct substitution, dominated convergence on the box, and uniform convergence of the multiplier $W=a^2$ to a scalar multiple of the $w$ in \eqref{eq:gap}.
+
+For derivative terms put $Z_j=\partial_j\log\sqrt{\rho_\delta}$ in all three coordinates. Then $\partial_j\log a=2Z_j/9$. Each cross term after summation over the family is linear in the total density $(1+B)\rho$ or its derivative. In the transverse potential form one uses
+\[
+ B_j\partial_j |a^{\xi_j/2}v_i|^2
+ =\partial_j|v_i|^2+(\xi_j\partial_j\log a)|v_i|^2.
+\]
+Use $\rho |Z_j|^2\le |\partial_j\sqrt\rho|^2$ and
+$|\partial_j\rho\, Z_j|\le 2|\partial_j\sqrt\rho|^2$ and pass to the limit. With $d_1=k_1=0$ and \eqref{eq:tiltcons} for the two other coordinates, let
+\begin{equation}\label{eq:weights}
+ C_j=(1+B)\big[(1+\xi_j/9)^2-1-2(1+\xi_j/9)d_j+k_j\big]
+                   + B(1+58/81).
+\end{equation}
+The last summand comes from \eqref{eq:addenergy}. Returning to the original notation for $T_j,W_j$, we conclude
+\begin{equation}\label{eq:plusgap}
+ \sum_j(T_j+C_j W_j)\ \ge\
+ \left[Y-D_0+\frac{Y(1-\alpha)}{3M}\gamma\right]\K I .
+\end{equation}
+
+\section{Eliminating both auxiliary quantities}\label{sec:elim}
+For each inequality \eqref{eq:minusgap} and \eqref{eq:plusgap}, write its left hand side as $\sum_j(T_j+c_j W_j)$. Apply it to the orbitals with argument $(\ell_1 x_1,\ell_2 x_2,\ell_3 x_3)$ up to a permutation of original coordinates, with $\ell_j>0$ and $\prod\ell_j=1$. The right hand side is invariant. This includes $\gamma$ since the change is unitary on $L^2$ and acts by the same conjugation on the density multiplier and $P$. Average over the six permutations, giving the left side $T\sum\ell_j^2(1+c_j u)/3$. Choosing $\ell_j^2$ inversely proportional to $1+c_j u$ makes this
+$T\prod(1+c_j u)^{1/3}$. All factors are positive.
+
+Use the weight $t$ for \eqref{eq:minusgap} and $1-t$ for \eqref{eq:plusgap} after these separate optimizations, where
+\begin{equation}\label{eq:mix}
+ t=\frac{Y(1-\alpha)}{Y(1-\alpha)+k q_0 M},\qquad
+ K=(1-t)(Y-D_0)+t q_0 J .
+\end{equation}
+The two terms containing $\gamma$ cancel exactly. Writing $A(u)=\prod(1+C_j u)$ and $B(u)=1-u/9$ gives
+\begin{equation}\label{eq:answer}
+ \mathcal R\le\min\left\{\rN\rX\sqrt{B(u)},\
+ \left(\frac{(1-t)A(u)^{1/3}+t B(u)^{1/3}}{K}\right)^{3/2}\right\}.
+\end{equation}
+The first entry is \eqref{eq:dec}. For the second, $K>0$, $C_j>0$, $0<t<1$ and
+\[
+ (1-t)\sum_j\frac{C_j}{1+C_j}>\frac t9(8/9)^{-2/3}.
+\]
+By differentiation the second entry increases on $[0,1]$. At the rational pivot $u_*=\piv$, both entries are strictly below $\result$, as checked in \code{proof/combine.py}. Use the second for $u\le u_*$ and the first for $u\ge u_*$. This completes the kinetic estimate, subject to the finite verifications recorded below.
+
+\subsection{Passage to the spectral statement}
+For any $n$ orthonormal vectors in $H^1(\R^3)$, approximate each by smooth compactly supported functions in $H^1$ and multiply the resulting family by the inverse square root of its Gram matrix. These matrices converge to the identity. The kinetic estimate extends by the embedding $H^1\subset L^{10/3}$, which gives convergence of densities in $L^{5/3}$. Thus for $R=\result$,
+\[
+ \sum_i\langle u_i,-Hu_i\rangle\le
+ \int(V_-\rho-\K R^{-2/3}\rho^{5/3})
+ \le \frac R{15\pi^2}\int V_-^{5/2},
+\]
+where the left side is a form pairing and the last inequality is pointwise scalar maximization.
+
+For clarity, multiplication by $V\in L^{5/2}$ is a compact form perturbation of $-\Delta$. Approximate by bounded compactly supported potentials using the bound
+$|\int(V-\tilde V)|f|^2|\le \|V-\tilde V\|_{5/2}\|f\|_{10/3}^2$.
+Each approximant gives a compact form by local Rellich compactness. The same approximation gives infinitesimal form boundedness. The form sum is semibounded and closed on $H^1$, with discrete negative spectrum of finite multiplicities away from zero. Taking finite lists of negative eigenfunctions and then the supremum proves Theorem~\ref{thm:main}.
+
+
+\section{Finite checks and reproducibility}\label{sec:checks}
+The accompanying repository contains the five data files in \code{data/} and the verifier \code{verify.py}. Run \code{python -I -B verify.py} at its root with \code{python-flint} installed and assertions enabled. This uses integer and rational arithmetic for all algebraic identities, and Arb ball arithmetic for the stated enclosures of real powers, logarithms, trigonometric functions and constants. A strict comparison with a ball requires separation of the enclosures. The verification has no input from a numerical optimization algorithm.
+
+\subsection{Exact exchange computation}
+The field in \eqref{eq:test} has odd degree $\degfield$. The data in \code{words.json} use signed integers and a common matrix denominator. Each symmetric matrix in that file is packed by lower triangular rows. To check an integer matrix $G$, compute $\det(tI+G)$ and require all coefficients strictly positive. Since $G$ is symmetric, its eigenvalues are real. A nonpositive eigenvalue would give a root at $t\ge0$. This proves positive definiteness, including strictly positive denominators in the two Schur comparisons.
+
+The \code{bases} entry is a list of systems of local factors. For each successive interval between \code{cuts}, the entry in \code{bands} specifies a system index and a list of Gram matrices in its block order. The entries of \code{global\_grams} give $s,t,E$ from \eqref{eq:global}. The field and angular matrices are $Z_0,Z_1$ from Section~\ref{sec:combtests}. The checker computes $c$ by subtraction. It reconstructs the multiplier of every $q_l$ from the expanded traces. After normalization, the total addition to the cost coefficient of $M_1$ arising from \eqref{eq:coarse} and \eqref{eq:tel} is below $\errbd$. To evaluate $q_l$, generate $T^{\rm ch}_{2l}$ as a polynomial in $r^2$, starting with $1,2r^2-1$ and using $T^{\rm ch}_{2l+2}=2(2r^2-1)T^{\rm ch}_{2l}-T^{\rm ch}_{2l-2}$. The code checks that the constant terms cancel in the differences defining $q_l$, retaining the factor $1/2$.
+
+For each profile in \code{angles.json}, \code{heights} gives $10^{12} z_i$. The cell order is that of the rational subdivision in \code{proof/lens.py}. The zero-based indices \code{ids} point to strings in \code{patterns}. Each character specifies one layer of \eqref{eq:choice} in order of decreasing height. A dot gives the first choice and any other symbol the second. The numerator of $\alpha$ is the zero-based index in the digits, upper-case letters and lower-case letters in that order. Divide by \code{den}. Integer weights specify the final average.
+
+Clear denominators in \eqref{eq:verif} separately on the resulting panels, using the coordinate $x=10^{12}r$. For the polynomial $F$ of degree at most $d$ on $[a,b]$, require all coefficients of
+\begin{equation}\label{eq:bern}
+ (1+z)^d F\left(\frac{a+bz}{1+z}\right)
+\end{equation}
+to be nonnegative. Indeed the map covers $[a,b)$ for $0\le z<\infty$, and the leading coefficient at order $d$ checks $b$. The checker subdivides if necessary. At the left endpoint of the full domain the desired difference vanishes. This test allows zero coefficients. No interval next to zero is discarded. The same method with rational coefficients gives \eqref{eq:groupcert} using $d=6$.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity checked & Value\\
+\midrule
+Collinear bands and positive local Gram matrices & $\bands$ and $\gramsize$\\
+Angular profiles & $\angles$\\
+Degree and number of accepted panels in \eqref{eq:verif} & $\degpol$ and $\pans$\\
+Panels in \eqref{eq:groupcert} before the tail & $126$\\
+Interval leaves for the Fourier minorant \eqref{eq:minorant} & $14\,929$\\
+Tilt panels in \eqref{eq:inttilt} & $1\,536$\\
+Exchange factor $\rX$ & $\RX$\\
+Certified spectral factor & $\result$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Scope of the checks}
+The last routine, \code{proof/combine.py}, checks the comparison at $u_*$ and the derivative condition following \eqref{eq:answer}. It also produces one-sided rational comparisons for a second derivation in Lean. The file \code{submission/Solution.lean} proves the Hilbert space square \eqref{eq:asym}, the three-site trace remainder \eqref{eq:tel} for finite complex matrices, the local quadratic estimates \eqref{eq:tilttest}, the square root majorant, and the final scalar elimination under explicit hypotheses. The finite matrix case of \eqref{eq:tel} suffices at each configuration by restriction to the span of the three ranges. The Lean comparison uses $q=T/(\K I)$, $g=\gamma$ and upper bounds on the two cube roots in \eqref{eq:answer}. It proves $1\le \result^2 q^3$ directly by splitting at $u_*$. The analytic inequalities supplying these hypotheses and the verification of the data files remain separate parts of the argument. The full theorem has not been formalized.
+
+\paragraph{Method and disclosure.}
+The matrices were found by optimizing over cyclic moments of words in reflections with positive Gram constraints, and converting the dual coefficients into integers. Sampling of singular values was confined to the search. The residual estimates matter because rounding these matrices can disturb exact cancellations. The optional checks compare complex matrix expressions, recompute \eqref{eq:dL} by direct finite increments at all endpoints and midpoints, and test deliberately false inputs. They do not enter the proof. OpenAI Codex (GPT-6) performed the autonomous mathematical development, computation, verification and drafting under the contributor's direction. This preprint reports a partial result on Physics Commons PC-579. The proof awaits independent review.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{Frank} R. L. Frank.
+\emph{The Lieb--Thirring inequalities: recent results and open problems}.
+\href{https://arxiv.org/abs/2007.09326}{arXiv:2007.09326} (2020).
+
+\bibitem{Schimmer} L. Schimmer.
+\emph{The state of the Lieb--Thirring conjecture}.
+\href{https://arxiv.org/abs/2203.06051}{arXiv:2203.06051} (2022).
+
+\bibitem{AIM} AIM problem collection.
+\href{https://github.com/MColbrook/AIM/blob/main/problems/018-lieb-thirring-three-dimensional.md}{018. The three-dimensional Lieb--Thirring constant}.
+
+\bibitem{RS} L. Read and M. R. Schulz.
+\emph{The sharp one-dimensional Lieb--Thirring inequality for the sum of eigenvalues}.
+\href{https://arxiv.org/abs/2609.10478v2}{arXiv:2609.10478v2} (2026).
+
+\bibitem{Uyar} A. Uyar.
+\emph{An upper bound below 1.13 for the three-dimensional Lieb--Thirring ratio}.
+\href{https://aliuyar.dev/math/lieb-thirring-3d-constant-113/}{Preprint}, 12 December 2026.
+\href{https://doi.org/10.5281/zenodo.25121253}{doi:10.5281/zenodo.25121253}.
+
+\bibitem{Report} A. Uyar.
+\emph{Track 173, Round 3. The three-dimensional sum of negative eigenvalues}.
+\href{https://github.com/aliuyar1234/verified-math-bounds/blob/ce9e5c531d333fe71c389e4bd579f4eb7bfc1df5/173-lieb-thirring-3d-constant/R3_REPORT.md}{Detailed report at revision \code{ce9e5c531d33}}.
+\end{thebibliography}
+\endgroup
+
+\end{document}

@@ -1,0 +1,72 @@
+PC-579 | Local verification of a partial bound on the three-dimensional ratio
+This record covers the finite checks and the supplementary Lean statements.
+The registered checker for the unrestricted conjecture was not run locally.
+Its gated task package was unavailable here. The analytic argument requires
+independent review.
+
+CPython 3.12.16, python-flint 0.9.0 and NumPy 2.5.5 for crosscheck.py.
+Lean 4.24.0 and Mathlib v4.24.0 (f897ebcf72cd16f89ab4577d0c826cd14afaafc7).
+
+$ python -I -B verify.py
+Nash: span 82, 114 atoms in the cosine sum, cutoff 14.
+Taylor order 12, 1148 panels, 14929 leaves, maximum depth 24.
+Certified kappa = 1349169/400000.
+Tilt K [1.121057613183202 +/- 1.56e-16] integral factor [1.0015198627256132 +/- 1.39e-17]
+Tilt: derivative tests passed on all pieces, factor < 100151987/100000000
+Cubic: 114 word orbits, positive blocks [7, 8, 13, 11], alpha = 2/5, cap = 2/5, cost = 353/100.
+Groups: 119 breakpoints, 126 panels, depth 12, tail z >= 2, k = 29/4, J = 987961/1000000.
+Local squares: 19 bands, 608 positive blocks.
+Transported three-site coefficients: 2014.
+Nonzero cyclic classes across bands: 29071
+Charged remainder times 10^14, rounded up: 16160
+Lens: 41/40, n=128, 1898 cells, verified doubled area 1/2.
+Lens: 65/64, n=200, 4737 cells, verified doubled area 1/2.
+Lens: 101/100, n=320, 11431 cells, verified doubled area 1/2.
+Angular charge: 24 profiles, 2426 intervals.
+Joint polynomial: degree 38, 2431 panels, depth 2.
+Exchange factor <= 28377693/25000000
+Occupation: B 1893/100000 D [0.005505724653762 +/- 1.56e-16] chi [0.3821258105292 +/- 1.98e-14] eta [1.018957767827 +/- 2.10e-13] J0 139/81
+Rational enclosures for the Lean comparison passed.
+Weighted costs [0.271493086419753 +/- 8.65e-17] [0.181227190610040 +/- 3.13e-16] [0.0183831502936823 +/- 1.23e-17]
+r_N, q0, M, Y, t, K [1.00000796032493 +/- 1.67e-15] [0.941251513380725 +/- 2.84e-16] [1.06719753471116 +/- 4.71e-15] [0.955299905448032 +/- 5.95e-17] [0.0729625114906347 +/- 1.23e-17] [0.948344095065721 +/- 2.46e-16]
+Cut u = 44267359/250000000. Exchange side [1.1238949257869481 +/- 2.11e-17], complementary side [1.1238949259260069 +/- 3.58e-17].
+Certified spectral factor <= 224779/200000.
+PASS: all finite certificates verified.
+[exit 0]
+
+$ lean submission/Solution.lean
+'FourierProjections.asymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierProjections.telescopeCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierProjections.tiltBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierProjections.tiltEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierProjections.sqrtMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierProjections.ThreeSite.wordRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierProjections.ThreeSite.matrixRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierProjections.familyRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+
+$ python -I -B crosscheck.py
+Complex tests: 2565 comparisons, maximum scaled error 2.012e-13
+Asymmetric angular inequality and three-site remainders passed.
+[exit 0]
+
+$ python -I -B check_layers.py
+Lens: 41/40, n=128, 1898 cells, verified doubled area 1/2.
+Lens: 65/64, n=200, 4737 cells, verified doubled area 1/2.
+Lens: 101/100, n=320, 11431 cells, verified doubled area 1/2.
+PASS: exact direct increments in 24 profiles, 3030 layers, 15413983 cell-layer combinations.
+[exit 0]
+
+$ python -I -B negative_tests.py
+Rejected inflated Nash constant
+Rejected inflated overlap lower bound
+Rejected single unit perturbation of the cubic identity
+Rejected indefinite cubic Gram matrix
+Rejected indefinite local Gram matrix
+Rejected surviving disconnected square
+Rejected nonmonotone angular layers
+Rejected overstrong exchange claim
+Rejected interior sign change
+Rejected sharp spectral claim with these constants
+PASS: all ten negative tests rejected as expected.
+[exit 0]

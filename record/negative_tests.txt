@@ -1,0 +1,11 @@
+Rejected inflated Nash constant
+Rejected inflated overlap lower bound
+Rejected single unit perturbation of the cubic identity
+Rejected indefinite cubic Gram matrix
+Rejected indefinite local Gram matrix
+Rejected surviving disconnected square
+Rejected nonmonotone angular layers
+Rejected overstrong exchange claim
+Rejected interior sign change
+Rejected sharp spectral claim with these constants
+PASS: all ten negative tests rejected as expected.
